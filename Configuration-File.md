@@ -55,3 +55,11 @@ There is no XSD schema file yet, but this will follow in a future release. An ex
         * _reportEmailFrom_ - E-mail address that SyncLogReporting.ps1 should use to originate e-mails
         * _reportEmailTo_ - E-mail address that should receive sync log reports; used by SyncLogReporting.ps1
         * _reportEmailSubject_ - E-mail subject for report e-mails; used by SyncLogReporting.ps1
+* **&lt;fileSync&gt;**
+    * Job definitions for a batch. Can contain **&lt;exclude&gt;** elements for excluding certain files or folders from robocopy
+    * Attributes:
+        * _jobName_ - Identifier for a given job; should not have any spaces
+        * _displayName_ - Name of this job shown to end users and in reports
+        * _remoteRoot_ - UNC path to synchronize files from
+        * _localRoot_ - Local path to synchronize files to
+        * _includeEmptyFolders_ (optional; default true) - If set to false, robocopy will exclude empty folders from the sync job
