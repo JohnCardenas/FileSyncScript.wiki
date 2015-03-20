@@ -39,3 +39,19 @@ There is no XSD schema file yet, but this will follow in a future release. An ex
             localRoot="C:\TPSReports\Legal Holds"
         />
     </syncConfig>
+
+### Elements
+
+* **&lt;syncConfig&gt;**
+    * Contains one or more **&lt;fileSync&gt;** elements.
+    * Attributes:
+        * _syncBatchName_ - Name of this sync batch; used for displaying to users and in reporting
+        * _retries_ - Number of times robocopy should try to copy a file if it encounters an error
+        * _retryWaitTime_ - Number of seconds to wait between retries
+        * _localLogFolder_ - Where FileSync.ps1 should save local sync logs from robocopy; recommended to be a subfolder under your _localRoot_ in **&lt;fileSync&gt;** definitions
+        * _remoteLogFolder_ - Where FileSync.ps1 should save summary logs for use by the SyncLogReporting.ps1 reporting script
+        * _computerOU_ - Used by SyncLogReporting.ps1 to fetch a list of computers that should be running the sync script
+        * _reportEmailServer_ - SMTP server SyncLogReporting.ps1 should use to send e-mail from
+        * _reportEmailFrom_ - E-mail address that SyncLogReporting.ps1 should use to originate e-mails
+        * _reportEmailTo_ - E-mail address that should receive sync log reports; used by SyncLogReporting.ps1
+        * _reportEmailSubject_ - E-mail subject for report e-mails; used by SyncLogReporting.ps1
